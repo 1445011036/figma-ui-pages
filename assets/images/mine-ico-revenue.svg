@@ -1,0 +1,20 @@
+<svg preserveAspectRatio="xMidYMid meet" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="&#230;&#148;&#182;&#231;&#155;&#138;ico">
+<circle id="Ellipse 80" opacity="0.1" cx="15" cy="15" r="15" fill="#F86E6E"/>
+<g id="Ellipse 85" filter="url(#filter0_f_0_131)">
+<ellipse cx="15" cy="23.25" rx="5.25" ry="0.75" fill="#FF6D59"/>
+</g>
+<path id="Union" d="M14.2516 7.53752C14.6635 7.49642 14.9996 7.83636 14.9996 8.25041V14.5473C14.9996 14.8259 15.1544 15.0817 15.401 15.2113L20.9742 18.142C21.3409 18.3348 21.4849 18.7906 21.2565 19.1361C20.6651 20.0308 19.8868 20.7906 18.9723 21.3617C17.845 22.0657 16.5507 22.458 15.2223 22.4975C13.8939 22.5369 12.5788 22.2222 11.4117 21.5863C10.2447 20.9505 9.26786 20.0159 8.58068 18.8783C7.89348 17.7407 7.52033 16.4407 7.5006 15.1117C7.48089 13.7828 7.81525 12.4724 8.46838 11.3149C9.12151 10.1574 10.0707 9.19404 11.2184 8.52384C12.1495 7.98018 13.1845 7.64458 14.2516 7.53752ZM15.9508 8.41252C15.9508 7.96056 16.3498 7.60845 16.7887 7.71623C17.5836 7.91143 18.3427 8.23659 19.0358 8.67912C19.9688 9.27486 20.7588 10.0693 21.3483 11.0063C21.9377 11.9434 22.3129 12.9999 22.4459 14.099C22.5443 14.9126 22.5082 15.7352 22.3414 16.5336C22.2483 16.9788 21.7534 17.1849 21.3453 16.9838L16.3697 14.5307C16.1136 14.4044 15.9508 14.1434 15.9508 13.8578V8.41252Z" fill="url(#paint0_linear_0_131)"/>
+</g>
+<defs>
+<filter id="filter0_f_0_131" x="6.75" y="19.5" width="16.5" height="7.5" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="1.5" result="effect1_foregroundBlur_0_131"/>
+</filter>
+<linearGradient id="paint0_linear_0_131" x1="14.9998" y1="7.53459" x2="14.9998" y2="22.5003" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF6D59"/>
+<stop offset="1" stop-color="#FF9081"/>
+</linearGradient>
+</defs>
+</svg>

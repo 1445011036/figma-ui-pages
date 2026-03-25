@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -sL -o earnings-bg-coin.png \"https://www.figma.com/api/mcp/asset/a5aa803b-40fb-46ea-babb-d2d517472521\")",
+      "Bash(curl -sL -o earnings-bg-camera.png \"https://www.figma.com/api/mcp/asset/91b711fb-c4e0-4bdb-b379-aa74c56ca262\")",
+      "Bash(curl -sL -o avatar-default.png \"https://www.figma.com/api/mcp/asset/ed9626a6-1120-4a4b-8f03-47a1f7cbc6cd\")",
+      "Bash(curl -sL -o thumb1.png \"https://www.figma.com/api/mcp/asset/e1343335-23e1-46a6-9aa9-ea6e7226a0a7\")",
+      "Bash(curl -sL -o thumb2.png \"https://www.figma.com/api/mcp/asset/5f74cf70-3f1e-4eb2-91ac-9ff4df2dbd20\")",
+      "Bash(curl -sL -o mine-avatar.png \"https://www.figma.com/api/mcp/asset/4fd768bf-bf47-40e7-8c32-e4b900459efb\")",
+      "Bash(curl -sL -o mine-teacher-avatar.png \"https://www.figma.com/api/mcp/asset/b555f6f7-0770-40da-89d3-f880d06cc70c\")",
+      "Bash(curl -sL -o mine-ico-team.png \"https://www.figma.com/api/mcp/asset/16a7ca17-8122-4821-ab96-82239ae8d7c4\")",
+      "Bash(curl -sL -o mine-ico-revenue.png \"https://www.figma.com/api/mcp/asset/64cc4065-18db-440b-aeac-777f771f2ec1\")",
+      "Bash(curl -sL -o mine-ico-invite.png \"https://www.figma.com/api/mcp/asset/78d1161e-3527-49d8-ad86-42db84d7e665\")",
+      "Bash(ls -la \"/Users/mafuhao/Desktop/0博众work/2026年/Claude/figma ui/assets/images/mine-ico-\"*)",
+      "Bash(file \"/Users/mafuhao/Desktop/0博众work/2026年/Claude/figma ui/assets/images/\"mine-card-* \"/Users/mafuhao/Desktop/0博众work/2026年/Claude/figma ui/assets/images/\"mine-ico-* \"/Users/mafuhao/Desktop/0博众work/2026年/Claude/figma ui/assets/images/\"mine-withdraw-icon.svg)",
+      "Bash(grep -o \"\"https://www.figma.com/design/[^\"\"]*\"\" /Users/mafuhao/.claude/projects/-Users-mafuhao-Desktop-0--work-2026--Claude-figma-ui/d9bc841c-b821-4e41-9c0a-ac2aecaaa677.jsonl)",
+      "Bash(grep -o figma.com/design/[^\\\\\"\" \"]* /Users/mafuhao/.claude/projects/-Users-mafuhao-Desktop-0--work-2026--Claude-figma-ui/d9bc841c-b821-4e41-9c0a-ac2aecaaa677.jsonl)",
+      "Bash(curl -sL -o mine-ico-zerofan.svg \"https://www.figma.com/api/mcp/asset/288feebb-751c-4662-87da-7f9319667905\")",
+      "Bash(curl -sL -o mine-ico-external.svg \"https://www.figma.com/api/mcp/asset/7531b39a-32cc-45fa-9bb3-3fa7a009dadd\")",
+      "Bash(curl -sL -o mine-ico-cancel.svg \"https://www.figma.com/api/mcp/asset/54d558f0-3d01-49f5-a3f8-d194e7fae8cf\")",
+      "Bash(curl -sL -o mine-ico-verify.svg \"https://www.figma.com/api/mcp/asset/9a76326a-3b39-487d-b8cf-dc34a02d1e0e\")",
+      "Bash(curl -sL -o mine-ico-backfill.svg \"https://www.figma.com/api/mcp/asset/1e5e011b-a362-4381-8555-60b14dd1fa0a\")"
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="xMidYMid meet" viewBox="0 0 57.3217 57.3166" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Bg">
+<path id="Fill 1" opacity="0.6" d="M42.4597 1.09779L16.3828 0.398954C6.88002 0.144288 1.35166 5.38358 1.09702 14.8855L0.398916 40.9351C0.144275 50.437 5.38409 55.9649 14.8869 56.2195L40.9637 56.9183C50.4665 57.173 55.9701 51.9331 56.2247 42.4312L56.9228 16.3816C57.1775 6.87966 51.9625 1.35245 42.4597 1.09779Z" fill="url(#paint0_linear_0_4)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_4" x1="32.6706" y1="32.5064" x2="-17.0204" y2="55.0442" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF828E"/>
+<stop offset="1" stop-color="#FF1930" stop-opacity="0.24"/>
+</linearGradient>
+</defs>
+</svg>

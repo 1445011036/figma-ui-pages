@@ -1,0 +1,15 @@
+<svg preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame">
+<path id="Vector" d="M7.5 4.39474C7.18765 4.57309 6.88715 4.76944 6.6 4.98235C6.10855 5.3467 5.65614 5.75961 5.25 6.21378C3.84968 7.77983 3 9.83694 3 12.09C3 16.9963 7.02944 20.9737 12 20.9737C16.9706 20.9737 21 16.9963 21 12.09C21 9.83694 20.1503 7.77983 18.75 6.21378C18.3439 5.75961 17.8914 5.3467 17.4 4.98235C17.1129 4.76944 16.8123 4.57309 16.5 4.39474" stroke="#1E1E1E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="Vector_2">
+<path d="M12 2.5V11.9737" stroke="#5475FF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 2.5V11.9737" stroke="url(#paint0_linear_0_91)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_91" x1="12.5" y1="2.5" x2="12.5" y2="11.9737" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF6E5A"/>
+<stop offset="1" stop-color="#FF4B32"/>
+</linearGradient>
+</defs>
+</svg>

@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="xMidYMid meet" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="&#229;&#155;&#162;&#233;&#152;&#159;&#230;&#136;&#144;&#229;&#145;&#152;ico">
+<circle id="Ellipse 80" opacity="0.1" cx="15" cy="15" r="15" fill="#F86E6E"/>
+<g id="Ellipse 85" filter="url(#filter0_f_0_173)">
+<ellipse cx="15" cy="22.5" rx="5.25" ry="0.75" fill="#E97B6D"/>
+</g>
+<path id="Union" fill-rule="evenodd" clip-rule="evenodd" d="M18.791 11.25C18.791 13.3211 17.112 15 15.041 15C12.9699 15 11.291 13.3211 11.291 11.25C11.291 9.17893 12.9699 7.5 15.041 7.5C17.112 7.5 18.791 9.17893 18.791 11.25ZM9.59883 21.75C8.4356 21.75 7.43993 20.8579 7.53441 19.6985C7.58235 19.1102 7.68908 18.5242 7.90637 18.138C8.22402 17.5735 8.73088 17.1146 9.35431 16.827C10.0631 16.5 10.9908 16.5 12.8464 16.5H17.1536C19.0092 16.5 19.9369 16.5 20.6457 16.827C21.2691 17.1146 21.776 17.5735 22.0936 18.138C22.3109 18.5242 22.4176 19.1102 22.4656 19.6985C22.5601 20.8579 21.5644 21.75 20.4012 21.75H9.59883Z" fill="#FF6D59"/>
+</g>
+<defs>
+<filter id="filter0_f_0_173" x="6.75" y="18.75" width="16.5" height="7.5" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="1.5" result="effect1_foregroundBlur_0_173"/>
+</filter>
+</defs>
+</svg>

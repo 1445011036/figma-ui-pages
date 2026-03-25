@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="icon">
+<path id="Vector" d="M2 20C2 21.1046 2.89543 22 4 22H10.7958C11.3313 22 11.8444 21.7853 12.2203 21.4039L20.5952 12.9061C21.3709 12.119 21.3612 10.852 20.5736 10.0768L13.7917 3.40197C13.0048 2.62753 11.7393 2.63717 10.9643 3.42351L2.57553 11.9353C2.20674 12.3095 2 12.8138 2 13.3392V20Z" stroke="#1E1E1E" stroke-width="1.5"/>
+<path id="Vector_2" d="M10 10L14 14" stroke="url(#paint0_linear_0_145)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Vector_3" d="M8 14L10 16" stroke="url(#paint1_linear_0_145)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_145" x1="12" y1="10" x2="12" y2="14" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF6E5A"/>
+<stop offset="1" stop-color="#FF4B32"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_145" x1="9" y1="14" x2="9" y2="16" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF6E5A"/>
+<stop offset="1" stop-color="#FF4B32"/>
+</linearGradient>
+</defs>
+</svg>

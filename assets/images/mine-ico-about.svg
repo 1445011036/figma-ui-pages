@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="icon">
+<rect id="Rectangle 660" x="2" y="2" width="20" height="20" rx="10" stroke="#1E1E1E" stroke-width="1.5"/>
+<path id="Union" d="M12.0068 15.167C12.559 15.1671 13.0068 15.6148 13.0068 16.167C13.0068 16.7192 12.559 17.1669 12.0068 17.167H12C11.4477 17.167 11 16.7193 11 16.167C11 15.6147 11.4477 15.167 12 15.167H12.0068ZM12 7C12.5523 7 13 7.44772 13 8V13C13 13.5523 12.5523 14 12 14C11.4477 14 11 13.5523 11 13V8C11 7.44772 11.4477 7 12 7Z" fill="url(#paint0_linear_0_155)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_155" x1="12.0033" y1="7" x2="12.0033" y2="17.167" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF6E5A"/>
+<stop offset="1" stop-color="#FF4B32"/>
+</linearGradient>
+</defs>
+</svg>

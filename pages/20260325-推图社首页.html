@@ -1,0 +1,1763 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026-03-25 推图社首页</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+      background: #f0f0f0;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .mobile-wrapper {
+      width: 375px;
+      min-height: 100vh;
+      background: #fbfcfe;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* ===================== */
+    /* 返回按钮 */
+    /* ===================== */
+    .back-home {
+      position: fixed;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-188px);
+      z-index: 100;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 12px;
+      font-size: 12px;
+      color: #555;
+      text-decoration: none;
+      background: rgba(255,255,255,0.9);
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      backdrop-filter: blur(4px);
+    }
+    .back-home:hover { background: #fff; }
+
+    /* ===================== */
+    /* 固定头部 (共用) */
+    /* ===================== */
+    .fixed-header {
+      position: fixed;
+      top: 0;
+      width: 375px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+    }
+
+    .status-bar {
+      height: 44px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+    }
+    .status-bar .time {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.28px;
+    }
+    .status-bar .icons {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .status-bar .icons img { height: 12px; }
+
+    /* ===================================== */
+    /* 首页 (Homepage) Styles */
+    /* ===================================== */
+
+    /* 导航栏 */
+    .nav-bar {
+      height: 44px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 0 16px;
+    }
+    .nav-bar .nav-left,
+    .nav-bar .nav-right {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 18px;
+      color: #181818;
+      cursor: pointer;
+    }
+    .nav-bar .nav-left { left: 16px; }
+    .nav-bar .nav-right { right: 16px; letter-spacing: 2px; }
+    .nav-bar .nav-title {
+      font-size: 18px;
+      font-weight: 500;
+      color: #181818;
+    }
+
+    /* Tab content scrollable area */
+    .tab-content {
+      display: none;
+      padding-top: 88px;
+    }
+    .tab-content.active { display: block; }
+
+    /* Banner */
+    .banner {
+      margin: 12px 16px 0;
+      border-radius: 8px;
+      overflow: hidden;
+      height: 140px;
+    }
+    .banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* UGC 公告条 */
+    .ugc-bar {
+      margin: 12px 16px 0;
+      height: 40px;
+      background: #fff;
+      border: 0.5px solid #e5ecff;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      gap: 6px;
+      overflow: hidden;
+    }
+    .ugc-bar .horn {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+    .ugc-bar .ugc-label {
+      flex-shrink: 0;
+    }
+    .ugc-bar .ugc-label img {
+      width: 55px;
+      height: 13px;
+      display: block;
+    }
+    .ugc-bar .ugc-divider {
+      width: 1px;
+      height: 20px;
+      background: linear-gradient(to bottom, rgba(87,93,169,0), rgba(87,93,169,0.5), rgba(87,93,169,0));
+      flex-shrink: 0;
+    }
+    .ugc-bar .ugc-text {
+      font-size: 14px;
+      color: #4b4b5c;
+      white-space: nowrap;
+      font-weight: 500;
+    }
+
+    /* 金刚区 */
+    .shortcut-area {
+      margin: 12px 0 0;
+      padding: 4px 0 0;
+      display: flex;
+      justify-content: space-around;
+      height: 68px;
+    }
+    .shortcut-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+    }
+    .shortcut-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      position: relative;
+      overflow: visible;
+    }
+    .shortcut-icon .icon-bg {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      opacity: 0.5;
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+    .shortcut-icon img {
+      width: 28px;
+      height: 28px;
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      object-fit: cover;
+    }
+    .shortcut-icon .new-tag {
+      position: absolute;
+      top: -4px;
+      right: -8px;
+      background: linear-gradient(to right, #ffa762, #ff4e21);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 700;
+      padding: 1.5px 3px 0.5px;
+      border-radius: 6px 7px 7px 1px;
+      line-height: 1;
+    }
+    .shortcut-label {
+      font-size: 12px;
+      color: #485155;
+      letter-spacing: 0.72px;
+      text-align: center;
+    }
+
+    /* 变现项目标题 */
+    .section-header {
+      margin: 16px 16px 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      height: 48px;
+    }
+    .section-header .section-icon {
+      width: 16px;
+      height: 16px;
+    }
+    .section-header .section-title {
+      font-size: 15px;
+      font-weight: 500;
+      color: #161823;
+    }
+
+    /* 项目卡片列表 */
+    .card-list {
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-bottom: 100px;
+    }
+
+    .card {
+      background: #fff;
+      border: 0.5px solid #e5ecff;
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .card-logo {
+      width: 60px;
+      height: 60px;
+      border-radius: 13px;
+      border: 0.4px solid rgba(22,24,35,0.1);
+      overflow: hidden;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .card-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .card-logo .app-badge {
+      position: absolute;
+      bottom: 4px;
+      left: 5px;
+      background: rgba(22,24,35,0.5);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 500;
+      padding: 3px 4px;
+      border-radius: 6px;
+      line-height: 9px;
+    }
+    .card-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .card-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: #161823;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .card-tag {
+      background: #f7f8fa;
+      padding: 2px 4px;
+      border-radius: 4px;
+      font-size: 10px;
+      color: #86888e;
+      white-space: nowrap;
+    }
+    .card-right {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-price {
+      color: #ff6d59;
+      font-weight: 700;
+      white-space: nowrap;
+      font-family: "SF Pro", -apple-system, sans-serif;
+    }
+    .card-price .yen { font-size: 12px; }
+    .card-price .amount { font-size: 18px; }
+    .card-price .decimal { font-size: 12px; }
+    .card-btn {
+      background: #ff6d59;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 0 16px;
+      height: 32px;
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* ===================================== */
+    /* 底部Tab (共用) */
+    /* ===================================== */
+    .tab-bar {
+      position: fixed;
+      bottom: 0;
+      width: 375px;
+      left: 50%;
+      transform: translateX(-50%);
+      height: 83px;
+      background: #fff;
+      display: flex;
+      align-items: flex-start;
+      border-top: 0.5px solid #e8e8e8;
+      z-index: 90;
+    }
+    .tab-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 8px;
+      gap: 4px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tab-icon {
+      width: 28px;
+      height: 28px;
+    }
+    .tab-icon img {
+      width: 28px;
+      height: 28px;
+    }
+    .tab-label {
+      font-size: 10px;
+      font-weight: 500;
+    }
+    .tab-item.active .tab-label { color: #052442; }
+    .tab-item:not(.active) .tab-label { color: #9695a8; }
+    .tab-home-indicator {
+      position: absolute;
+      bottom: 9px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 134px;
+      height: 5px;
+      background: #e6e6e6;
+      border-radius: 100px;
+    }
+
+    /* ===================================== */
+    /* 收益 (Earnings) Page Styles */
+    /* ===================================== */
+
+    /* 收益导航栏 */
+    .earnings-nav {
+      height: 44px;
+      background: #ededed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 0 16px;
+    }
+    .earnings-nav .nav-left,
+    .earnings-nav .nav-right {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 18px;
+      color: #181818;
+      cursor: pointer;
+    }
+    .earnings-nav .nav-left { left: 16px; }
+    .earnings-nav .nav-right { right: 16px; letter-spacing: 2px; }
+    .earnings-nav .nav-title {
+      font-size: 18px;
+      font-weight: 500;
+      color: #181818;
+    }
+
+    /* 收益模块 */
+    .revenue-module {
+      height: 216px;
+      background: linear-gradient(180deg, #ffbcb4 0%, #ffe2de 100%);
+      position: relative;
+      padding: 12px;
+    }
+    .revenue-card {
+      width: 351px;
+      height: 152px;
+      background: linear-gradient(180deg, #fff1f0 0%, #fffdfc 100%);
+      border-radius: 4px;
+      position: relative;
+      display: flex;
+    }
+    .revenue-col {
+      flex: 1;
+      padding: 12px 8px 8px;
+      display: flex;
+      flex-direction: column;
+    }
+    .revenue-col-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: #7e5358;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+    .revenue-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 4px;
+      flex: 1;
+    }
+    .revenue-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+    }
+    .revenue-item .rv-label {
+      font-size: 10px;
+      color: #7e5358;
+      white-space: nowrap;
+    }
+    .revenue-item .rv-value {
+      font-size: 14px;
+      font-weight: 700;
+      color: #ff6d59;
+      font-family: "SF Pro", -apple-system, sans-serif;
+    }
+    .revenue-divider {
+      width: 1px;
+      background: rgba(126,83,88,0.15);
+      align-self: stretch;
+      margin: 12px 0;
+    }
+
+    /* 收益底部条 */
+    .revenue-bottom-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 40px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      border-radius: 0 0 0 0;
+    }
+    .revenue-bottom-bar .avg-text {
+      font-size: 12px;
+      color: #7e5358;
+    }
+    .revenue-bottom-bar .avg-text .red {
+      color: #ff6d59;
+      font-weight: 600;
+    }
+    .revenue-bottom-bar .view-more {
+      font-size: 12px;
+      color: #7e5358;
+      cursor: pointer;
+    }
+
+    /* 收益明细 section header */
+    .earnings-detail-header {
+      height: 66px;
+      background: #fafafa;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+    }
+    .earnings-detail-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: #4b4b5c;
+    }
+    .earnings-detail-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .pill-btn {
+      background: #fff;
+      border: 1px solid #e6e6e6;
+      border-radius: 13px;
+      padding: 4px 12px;
+      font-size: 12px;
+      color: #4b4b5c;
+      cursor: pointer;
+      white-space: nowrap;
+      line-height: 1.4;
+      transition: all 0.2s;
+    }
+    .pill-btn.mask-active {
+      background: #fff6f5;
+      border-color: #ff6d59;
+      color: #ff6d59;
+    }
+
+    /* 收益列表项 */
+    .earnings-list {
+      padding-bottom: 100px;
+    }
+    .earnings-item {
+      height: 84px;
+      background: #fff;
+      border-bottom: 0.5px solid #f0f0f0;
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      gap: 10px;
+    }
+    .earnings-thumb {
+      width: 52px;
+      height: 52px;
+      border-radius: 4px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .earnings-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: filter 0.3s;
+    }
+    .earnings-thumb img.blurred {
+      filter: blur(8px);
+    }
+    .earnings-item-content {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .earnings-item-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .earnings-avatar {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .earnings-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .earnings-name {
+      font-size: 14px;
+      color: #4b4b5c;
+      font-weight: 400;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .earnings-tag {
+      font-size: 11px;
+      color: #ff6d59;
+      background: rgba(255,109,89,0.08);
+      border-radius: 4px;
+      padding: 1px 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .earnings-code {
+      font-size: 12px;
+      color: #4b4b5c;
+      margin-left: auto;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .earnings-item-bottom {
+      display: flex;
+      align-items: center;
+      background: #f7f7f7;
+      height: 24px;
+      border-radius: 4px;
+      padding: 0 8px;
+      gap: 12px;
+      font-size: 11px;
+      color: #86888e;
+    }
+    .earnings-item-bottom .data-group {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+    .earnings-item-bottom .data-icon {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+    }
+    .earnings-item-bottom .data-value {
+      color: #ff6d59;
+      font-weight: 500;
+    }
+
+    /* ===================================== */
+    /* 我的 (Mine) Page Styles */
+    /* ===================================== */
+    #tabMine {
+      background: #f8f8f8;
+      padding-bottom: 100px;
+    }
+
+    .mine-top-bg {
+      position: absolute;
+      top: 88px;
+      left: 0;
+      right: 0;
+      height: 260px;
+      background: linear-gradient(180deg, rgba(255,138,122,0.2) 0%, rgba(255,212,206,0.2) 100%);
+      z-index: 0;
+      overflow: hidden;
+    }
+    .mine-top-bg::before {
+      content: '';
+      position: absolute;
+      top: 30px;
+      left: -40px;
+      width: 160px;
+      height: 160px;
+      background: rgba(255,138,122,0.15);
+      border-radius: 50%;
+      filter: blur(40px);
+    }
+    .mine-top-bg::after {
+      content: '';
+      position: absolute;
+      top: 60px;
+      right: -30px;
+      width: 120px;
+      height: 120px;
+      background: rgba(255,180,170,0.18);
+      border-radius: 50%;
+      filter: blur(35px);
+    }
+
+    .mine-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* 用户信息 */
+    .mine-user-info {
+      padding: 24px 16px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .mine-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .mine-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .mine-user-text {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .mine-username {
+      font-size: 14px;
+      font-weight: 500;
+      color: #7e5358;
+    }
+    .mine-userid {
+      font-size: 10px;
+      color: #a36c72;
+    }
+    .mine-edit-btn {
+      flex-shrink: 0;
+      background: #fff0ee;
+      color: #d35641;
+      font-size: 10px;
+      border: none;
+      border-radius: 4px;
+      padding: 4px 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* 收益数据卡片 */
+    .mine-revenue-card {
+      width: 343px;
+      height: 183px;
+      margin: 16px auto 0;
+      background: #fff;
+      border: 0.5px solid #e5ecff;
+      border-radius: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+    .mine-revenue-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px 0;
+    }
+    .mine-revenue-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: #222;
+    }
+    .mine-withdraw-link {
+      font-size: 11px;
+      color: #ff6d59;
+      background: rgba(255,109,89,0.08);
+      border: none;
+      border-radius: 53px;
+      padding: 4px 6px 3px;
+      cursor: pointer;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 1px;
+    }
+    .mine-withdraw-link img {
+      width: 14px;
+      height: 14px;
+    }
+    .mine-revenue-boxes {
+      display: flex;
+      gap: 13px;
+      padding: 10px 16px 0;
+    }
+    .mine-revenue-box {
+      width: 149px;
+      height: 80px;
+      border-radius: 8px;
+      position: relative;
+      overflow: hidden;
+      padding: 16px 14px;
+    }
+    .mine-revenue-box .box-label {
+      font-size: 12px;
+      font-weight: 500;
+      display: block;
+    }
+    .mine-revenue-box .box-value {
+      font-size: 22px;
+      font-weight: 700;
+      font-family: -apple-system, "SF Pro Display", "Helvetica Neue", "Arial", sans-serif;
+      display: block;
+      margin-top: 6px;
+    }
+    .mine-revenue-box .box-deco {
+      position: absolute;
+      right: -8px;
+      bottom: -6px;
+      width: 58px;
+      height: 58px;
+      pointer-events: none;
+    }
+    .mine-revenue-box .box-icon {
+      position: absolute;
+      right: 2px;
+      bottom: -4px;
+      width: 56px;
+      height: 56px;
+      pointer-events: none;
+    }
+    .mine-revenue-box.withdrawable {
+      background: linear-gradient(180deg, #ffe8e9 0%, #fef3f1 100%);
+    }
+    .mine-revenue-box.withdrawable .box-label { color: #bf7479; }
+    .mine-revenue-box.withdrawable .box-value { color: #ff6271; }
+    .mine-revenue-box.total {
+      background: linear-gradient(180deg, #fff0e3 0%, #fcfaee 100%);
+    }
+    .mine-revenue-box.total .box-label { color: #cf814b; }
+    .mine-revenue-box.total .box-value { color: #ff9148; }
+    .mine-revenue-bottom {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+    }
+    .mine-revenue-stat {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .mine-revenue-stat:first-child {
+      margin-right: auto;
+    }
+    .mine-revenue-stat:nth-child(2) {
+      margin-right: 12px;
+    }
+    .mine-revenue-stat .stat-label {
+      font-size: 12px;
+      color: #222;
+    }
+    .mine-revenue-stat .stat-value {
+      font-size: 14px;
+      color: #ff6d59;
+      font-weight: 500;
+      font-family: -apple-system, "SF Pro Display", "Helvetica Neue", "Arial", sans-serif;
+    }
+    .mine-wallet-btn {
+      background: #ff6d59;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      width: 78px;
+      height: 30px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* 平台导师卡片 */
+    .mine-teacher-card {
+      width: 343px;
+      margin: 12px auto 0;
+      background: #fff;
+      border: 0.5px solid #e5ecff;
+      border-radius: 8px;
+      padding: 12px;
+    }
+    .mine-teacher-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .mine-teacher-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #222;
+    }
+    .mine-teacher-complaint {
+      font-size: 11px;
+      color: #ff6d59;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+    .mine-teacher-row {
+      background: #f5f5f5;
+      border-radius: 8px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      padding: 0 10px;
+      gap: 8px;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .mine-teacher-badge {
+      position: absolute;
+      top: 0;
+      left: 0;
+      background: linear-gradient(135deg, #3a3a4a, #222233);
+      color: #fff;
+      font-size: 9px;
+      padding: 2px 8px 2px 4px;
+      border-radius: 0 0 8px 0;
+      font-weight: 500;
+    }
+    .mine-teacher-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      margin-left: 36px;
+    }
+    .mine-teacher-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .mine-teacher-name {
+      font-size: 14px;
+      color: #222;
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .mine-contact-btn {
+      background: linear-gradient(135deg, #3a3a4a, #222233);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 5px 14px;
+      font-size: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .mine-teacher-actions {
+      display: flex;
+      align-items: center;
+    }
+    .mine-teacher-action {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      position: relative;
+    }
+    .mine-teacher-action:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 1px;
+      height: 24px;
+      background: #e0e0e0;
+    }
+    .mine-teacher-action img {
+      width: 30px;
+      height: 30px;
+    }
+    .mine-teacher-action span {
+      font-size: 12px;
+      color: #222;
+    }
+
+    /* 其它内容卡片 */
+    .mine-other-card {
+      width: 343px;
+      margin: 12px auto 0;
+      background: #fff;
+      border: 0.5px solid #e5ecff;
+      border-radius: 8px;
+      padding: 12px;
+    }
+    .mine-other-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .mine-other-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #222;
+    }
+    .mine-other-link {
+      font-size: 11px;
+      color: #ff6d59;
+      cursor: pointer;
+      background: none;
+      border: none;
+      white-space: nowrap;
+    }
+    .mine-other-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px 0;
+    }
+    .mine-other-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .mine-other-item .other-icon {
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .mine-other-item .other-icon img {
+      width: 24px;
+      height: 24px;
+    }
+    .mine-other-item .other-label {
+      font-size: 10px;
+      color: #222;
+      white-space: nowrap;
+    }
+    /* Placeholder icons for items without images */
+    .mine-other-item .other-icon svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    /* 底部品牌 */
+    .mine-branding {
+      margin: 32px 0 24px;
+      text-align: center;
+    }
+    .mine-branding-title {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+    .mine-branding-title .line {
+      width: 40px;
+      height: 1px;
+      background: #c8cad8;
+    }
+    .mine-branding-title .text {
+      font-size: 16px;
+      color: #888da5;
+      font-weight: 500;
+    }
+    .mine-branding-sub {
+      font-size: 12px;
+      color: #868b9a;
+      letter-spacing: 2px;
+    }
+
+    /* ===================================== */
+    /* 回到顶部按钮 */
+    /* ===================================== */
+    .back-to-top {
+      position: fixed;
+      right: calc(50% - 375px/2 + 16px);
+      bottom: 100px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff8a73, #ff6d59);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(255,109,89,0.3);
+      z-index: 80;
+      border: none;
+      color: #fff;
+      gap: 0;
+      padding: 3px 0 2px;
+    }
+    .back-to-top.visible {
+      display: flex;
+    }
+    .back-to-top .arrow-up {
+      font-size: 10px;
+      line-height: 1;
+    }
+    .back-to-top .top-text {
+      font-size: 8px;
+      line-height: 1;
+      letter-spacing: 0.5px;
+    }
+  </style>
+</head>
+<body>
+
+<a class="back-home" href="../index.html">&larr; 返回导航</a>
+
+<div class="mobile-wrapper" id="mobileWrapper">
+
+  <!-- 固定头部: 状态栏 + 导航栏 -->
+  <div class="fixed-header" id="fixedHeader">
+    <!-- 状态栏 (共用) -->
+    <div class="status-bar" id="statusBar">
+      <span class="time">9:41</span>
+      <div class="icons">
+        <svg width="17" height="11" viewBox="0 0 17 11" fill="none"><rect x="0" y="0" width="3" height="11" rx="1" fill="#000"/><rect x="4.5" y="2" width="3" height="9" rx="1" fill="#000"/><rect x="9" y="4" width="3" height="7" rx="1" fill="#000"/><rect x="13.5" y="6" width="3" height="5" rx="1" fill="#000"/></svg>
+        <svg width="15" height="12" viewBox="0 0 15 12" fill="none"><path d="M7.5 3.5C9.4 3.5 11.1 4.3 12.3 5.5L14 3.8C12.3 2.1 10 1 7.5 1S2.7 2.1 1 3.8L2.7 5.5C3.9 4.3 5.6 3.5 7.5 3.5Z" fill="#000"/><path d="M7.5 6.5C8.6 6.5 9.6 6.9 10.4 7.7L7.5 10.6L4.6 7.7C5.4 6.9 6.4 6.5 7.5 6.5Z" fill="#000"/></svg>
+        <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0" y="1" width="22" height="10" rx="2" stroke="#000" stroke-opacity="0.35"/><rect x="1.5" y="2.5" width="19" height="7" rx="1" fill="#000"/><path d="M23 4.5V7.5C23.8 7.2 24 6.5 24 6S23.8 4.8 23 4.5Z" fill="#000" fill-opacity="0.4"/></svg>
+      </div>
+    </div>
+    <!-- 导航栏 (动态切换) -->
+    <div class="nav-bar" id="navBar">
+      <span class="nav-left">&times;</span>
+      <span class="nav-title" id="navTitle">首页</span>
+      <span class="nav-right">&bull;&bull;&bull;</span>
+    </div>
+  </div>
+
+  <!-- ======================== -->
+  <!-- 首页 Tab Content -->
+  <!-- ======================== -->
+  <div class="tab-content active" id="tabHome">
+
+    <!-- Banner -->
+    <div class="banner">
+      <img src="https://www.figma.com/api/mcp/asset/b9dd0315-6b04-47a1-a39c-ff83f83cc00e" alt="banner">
+    </div>
+
+    <!-- UGC公告条 -->
+    <div class="ugc-bar">
+      <img class="horn" src="../assets/images/ugc-horn.svg" alt="">
+      <div class="ugc-label">
+        <img src="../assets/images/ugc-label.svg" alt="爆单助手">
+      </div>
+      <div class="ugc-divider"></div>
+      <span class="ugc-text">平台发布最新公告，领任务高佣金</span>
+    </div>
+
+    <!-- 金刚区 -->
+    <div class="shortcut-area">
+      <div class="shortcut-item">
+        <div class="shortcut-icon">
+          <div class="icon-bg" style="background: linear-gradient(135deg, #dff3fd, #bdeaff);"></div>
+          <img src="https://www.figma.com/api/mcp/asset/7f24b7d3-0276-400f-a54e-d001b75b3338" alt="">
+        </div>
+        <span class="shortcut-label">玩法介绍</span>
+      </div>
+      <div class="shortcut-item">
+        <div class="shortcut-icon">
+          <div class="icon-bg" style="background: linear-gradient(135deg, #dee6ff, #b2b6ff);"></div>
+          <img src="https://www.figma.com/api/mcp/asset/42fd703d-ae9f-4f7a-8633-0ac6cf0a1237" alt="">
+          <span class="new-tag">NEW</span>
+        </div>
+        <span class="shortcut-label">平台公告</span>
+      </div>
+      <div class="shortcut-item">
+        <div class="shortcut-icon">
+          <div class="icon-bg" style="background: linear-gradient(135deg, #dff7f7, #b5f5f3);"></div>
+          <img src="https://www.figma.com/api/mcp/asset/c54f0132-92c8-47fe-aa8c-62dad7d19f1d" alt="" style="width:20px;height:24px;top:8px;left:9px;">
+        </div>
+        <span class="shortcut-label">加入群聊</span>
+      </div>
+      <div class="shortcut-item">
+        <div class="shortcut-icon">
+          <div class="icon-bg" style="background: linear-gradient(135deg, #dee6ff, #b2b6ff);"></div>
+          <img src="https://www.figma.com/api/mcp/asset/b9a2772b-25e6-4e67-ac54-b2a472b706d3" alt="" style="width:40px;height:40px;top:0;left:0;">
+        </div>
+        <span class="shortcut-label">联系客服</span>
+      </div>
+      <div class="shortcut-item">
+        <div class="shortcut-icon">
+          <div class="icon-bg" style="background: linear-gradient(135deg, #fedded, #ffc7d3);"></div>
+          <img src="https://www.figma.com/api/mcp/asset/512c78b0-f361-4d14-bf0c-30aeb9a1dd2a" alt="">
+        </div>
+        <span class="shortcut-label">邀请好友</span>
+      </div>
+    </div>
+
+    <!-- 变现项目标题 -->
+    <div class="section-header">
+      <img class="section-icon" src="https://www.figma.com/api/mcp/asset/51a102ad-de0d-4251-b16e-90ce709ca6ff" alt="">
+      <span class="section-title">变现项目</span>
+    </div>
+
+    <!-- 项目卡片列表 -->
+    <div class="card-list">
+      <!-- 即梦AI -->
+      <div class="card">
+        <div class="card-logo">
+          <img src="https://www.figma.com/api/mcp/asset/52427c3b-c50a-416b-a663-10c44cba8476" alt="即梦AI">
+          <span class="app-badge">APP</span>
+        </div>
+        <div class="card-info">
+          <div class="card-name">即梦AI</div>
+          <div class="card-tags">
+            <span class="card-tag">分成方式 CPA</span>
+            <span class="card-tag">会员 3元</span>
+            <span class="card-tag">拉旧 4元</span>
+            <span class="card-tag">出单时间 T+2</span>
+          </div>
+        </div>
+        <div class="card-right">
+          <div class="card-price"><span class="yen">¥</span><span class="amount">8</span><span class="decimal">.00</span></div>
+          <button class="card-btn">去推广</button>
+        </div>
+      </div>
+
+      <!-- 醒图 -->
+      <div class="card">
+        <div class="card-logo">
+          <img src="https://www.figma.com/api/mcp/asset/cbda40d2-04ca-42ef-a2bc-59807ed519cd" alt="醒图">
+          <span class="app-badge">APP</span>
+        </div>
+        <div class="card-info">
+          <div class="card-name">醒图</div>
+          <div class="card-tags">
+            <span class="card-tag">分成方式 CPA</span>
+            <span class="card-tag">会员 3元</span>
+            <span class="card-tag">拉旧 4元</span>
+            <span class="card-tag">出单时间 T+2</span>
+          </div>
+        </div>
+        <div class="card-right">
+          <div class="card-price"><span class="yen">¥</span><span class="amount">4</span><span class="decimal">.00</span></div>
+          <button class="card-btn">去推广</button>
+        </div>
+      </div>
+
+      <!-- 即梦小红书 -->
+      <div class="card">
+        <div class="card-logo">
+          <img src="https://www.figma.com/api/mcp/asset/e644cc88-70da-45ad-8a61-62b0286c3c06" alt="即梦小红书">
+          <span class="app-badge">APP</span>
+        </div>
+        <div class="card-info">
+          <div class="card-name">即梦小红书</div>
+          <div class="card-tags">
+            <span class="card-tag">分成方式 CPA</span>
+            <span class="card-tag">会员 3元</span>
+            <span class="card-tag">拉旧 4元</span>
+            <span class="card-tag">出单时间 T+2</span>
+          </div>
+        </div>
+        <div class="card-right">
+          <div class="card-price"><span class="yen">¥</span><span class="amount">10</span><span class="decimal">.00</span></div>
+          <button class="card-btn">去推广</button>
+        </div>
+      </div>
+
+      <!-- 剪映CPA -->
+      <div class="card">
+        <div class="card-logo">
+          <img src="https://www.figma.com/api/mcp/asset/30259b7a-f3f1-4da5-96b6-b84102777734" alt="剪映CPA">
+          <span class="app-badge">APP</span>
+        </div>
+        <div class="card-info">
+          <div class="card-name">剪映CPA</div>
+          <div class="card-tags">
+            <span class="card-tag">分成方式 CPA</span>
+            <span class="card-tag">会员 3元</span>
+            <span class="card-tag">拉旧 4元</span>
+            <span class="card-tag">出单时间 T+2</span>
+          </div>
+        </div>
+        <div class="card-right">
+          <div class="card-price"><span class="yen">¥</span><span class="amount">7</span><span class="decimal">.00</span></div>
+          <button class="card-btn">去推广</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ======================== -->
+  <!-- 收益 Tab Content -->
+  <!-- ======================== -->
+  <div class="tab-content" id="tabEarnings">
+
+    <!-- 收益模块 -->
+    <div class="revenue-module">
+      <div class="revenue-card">
+        <!-- 今日数据 -->
+        <div class="revenue-col">
+          <div class="revenue-col-title">今日数据</div>
+          <div class="revenue-grid">
+            <div class="revenue-item">
+              <span class="rv-label">访问人数</span>
+              <span class="rv-value">44866</span>
+            </div>
+            <div class="revenue-item">
+              <span class="rv-label">下载次数</span>
+              <span class="rv-value">49852</span>
+            </div>
+            <div class="revenue-item">
+              <span class="rv-label">预估eCPM</span>
+              <span class="rv-value">120</span>
+            </div>
+            <div class="revenue-item">
+              <span class="rv-label">预估金额</span>
+              <span class="rv-value">5384.02</span>
+            </div>
+          </div>
+        </div>
+        <!-- 分割线 -->
+        <div class="revenue-divider"></div>
+        <!-- 昨日数据 -->
+        <div class="revenue-col">
+          <div class="revenue-col-title">昨日数据</div>
+          <div class="revenue-grid">
+            <div class="revenue-item">
+              <span class="rv-label">实际金额</span>
+              <span class="rv-value">10318.75</span>
+            </div>
+            <div class="revenue-item">
+              <span class="rv-label">下载次数</span>
+              <span class="rv-value">35829</span>
+            </div>
+            <div class="revenue-item">
+              <span class="rv-label">实际eCPM</span>
+              <span class="rv-value">320</span>
+            </div>
+            <div class="revenue-item">
+              <span class="rv-label">预估金额</span>
+              <span class="rv-value">3869.53</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- 底部白条 -->
+      <div class="revenue-bottom-bar">
+        <span class="avg-text">近一周平均eCPM: <span class="red">320</span></span>
+        <span class="view-more">查看更多 &gt;</span>
+      </div>
+    </div>
+
+    <!-- 收益明细 header -->
+    <div class="earnings-detail-header">
+      <span class="earnings-detail-title">收益明细</span>
+      <div class="earnings-detail-actions">
+        <button class="pill-btn" id="maskBtn" onclick="toggleMask()">一键打码</button>
+        <button class="pill-btn">筛选</button>
+      </div>
+    </div>
+
+    <!-- 收益列表 -->
+    <div class="earnings-list" id="earningsList">
+    </div>
+
+  </div>
+
+  <!-- ======================== -->
+  <!-- 我的 Tab Content -->
+  <!-- ======================== -->
+  <div class="tab-content" id="tabMine">
+
+    <!-- 顶部渐变背景 -->
+    <div class="mine-top-bg"></div>
+
+    <div class="mine-content">
+
+      <!-- 用户信息 -->
+      <div class="mine-user-info">
+        <div class="mine-avatar">
+          <img src="../assets/images/mine-avatar.png" alt="头像">
+        </div>
+        <div class="mine-user-text">
+          <span class="mine-username">伶俐的小鬼</span>
+          <span class="mine-userid">ID:1586706</span>
+        </div>
+        <button class="mine-edit-btn">完善个人信息 &gt;</button>
+      </div>
+
+      <!-- 收益数据卡片 -->
+      <div class="mine-revenue-card">
+        <div class="mine-revenue-header">
+          <span class="mine-revenue-title">收益数据</span>
+          <button class="mine-withdraw-link"><img src="../assets/images/mine-withdraw-icon.svg" class="withdraw-icon">提现记录</button>
+        </div>
+        <div class="mine-revenue-boxes">
+          <div class="mine-revenue-box withdrawable">
+            <span class="box-label">可提现</span>
+            <span class="box-value">123.06</span>
+            <img class="box-deco" src="../assets/images/mine-card-pink-bg.svg">
+            <img class="box-icon" src="../assets/images/mine-card-pink-icon.svg">
+          </div>
+          <div class="mine-revenue-box total">
+            <span class="box-label">总收益</span>
+            <span class="box-value">256.00</span>
+            <img class="box-deco" src="../assets/images/mine-card-orange-bg.svg">
+            <img class="box-icon" src="../assets/images/mine-card-orange-icon.svg">
+          </div>
+        </div>
+        <div class="mine-revenue-bottom">
+          <div class="mine-revenue-stat">
+            <span class="stat-label">今日预估</span>
+            <span class="stat-value">186.80</span>
+          </div>
+          <div class="mine-revenue-stat">
+            <span class="stat-label">昨日收益</span>
+            <span class="stat-value">278.68</span>
+          </div>
+          <button class="mine-wallet-btn">我的钱包</button>
+        </div>
+      </div>
+
+      <!-- 平台导师卡片 -->
+      <div class="mine-teacher-card">
+        <div class="mine-teacher-header">
+          <span class="mine-teacher-title">平台导师</span>
+          <button class="mine-teacher-complaint">投诉导师</button>
+        </div>
+        <div class="mine-teacher-row">
+          <span class="mine-teacher-badge">导师</span>
+          <div class="mine-teacher-avatar">
+            <img src="../assets/images/mine-teacher-avatar.png" alt="导师头像">
+          </div>
+          <span class="mine-teacher-name">这是个昵称...</span>
+          <button class="mine-contact-btn">联系他</button>
+        </div>
+        <div class="mine-teacher-actions">
+          <div class="mine-teacher-action">
+            <img src="../assets/images/mine-ico-team.svg" alt="团队成员">
+            <span>团队成员</span>
+          </div>
+          <div class="mine-teacher-action">
+            <img src="../assets/images/mine-ico-revenue.svg" alt="团队收益">
+            <span>团队收益</span>
+          </div>
+          <div class="mine-teacher-action">
+            <img src="../assets/images/mine-ico-invite.svg" alt="邀请好友">
+            <span>邀请好友</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 其它内容卡片 -->
+      <div class="mine-other-card">
+        <div class="mine-other-header">
+          <span class="mine-other-title">其它内容</span>
+          <button class="mine-other-link">虚假作弊流量封禁名单</button>
+        </div>
+        <div class="mine-other-grid">
+          <!-- Row 1 -->
+          <div class="mine-other-item">
+            <div class="other-icon">
+              <img src="../assets/images/mine-ico-zerofan.svg" alt="0粉挂载">
+            </div>
+            <span class="other-label">0粉挂载</span>
+          </div>
+          <div class="mine-other-item">
+            <div class="other-icon">
+              <img src="../assets/images/mine-ico-biz.svg" alt="商务合作">
+            </div>
+            <span class="other-label">商务合作</span>
+          </div>
+          <div class="mine-other-item">
+            <div class="other-icon">
+              <img src="../assets/images/mine-ico-contact.svg" alt="联系客服">
+            </div>
+            <span class="other-label">联系客服</span>
+          </div>
+          <div class="mine-other-item">
+            <div class="other-icon">
+              <img src="../assets/images/mine-ico-license.svg" alt="营业执照">
+            </div>
+            <span class="other-label">营业执照</span>
+          </div>
+          <!-- Row 2 -->
+          <div class="mine-other-item">
+            <div class="other-icon">
+              <img src="../assets/images/mine-ico-about.svg" alt="关于我们">
+            </div>
+            <span class="other-label">关于我们</span>
+          </div>
+          <div class="mine-other-item">
+            <div class="other-icon">
+              <img src="../assets/images/mine-ico-complaint.svg" alt="投诉建议">
+            </div>
+            <span class="other-label">投诉建议</span>
+          </div>
+          <div class="mine-other-item">
+            <div class="other-icon">
+              <img src="../assets/images/mine-ico-external.svg" alt="站外登录">
+            </div>
+            <span class="other-label">站外登录</span>
+          </div>
+          <div class="mine-other-item">
+            <div class="other-icon">
+              <img src="../assets/images/mine-ico-cancel.svg" alt="注销账号">
+            </div>
+            <span class="other-label">注销账号</span>
+          </div>
+          <!-- Row 3 -->
+          <div class="mine-other-item">
+            <div class="other-icon">
+              <img src="../assets/images/mine-ico-verify.svg" alt="实名认证">
+            </div>
+            <span class="other-label">实名认证</span>
+          </div>
+          <div class="mine-other-item">
+            <div class="other-icon">
+              <img src="../assets/images/mine-ico-backfill.svg" alt="回填记录">
+            </div>
+            <span class="other-label">回填记录</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部品牌 -->
+      <div class="mine-branding">
+        <div class="mine-branding-title">
+          <span class="line"></span>
+          <span class="text">跳蚤星球</span>
+          <span class="line"></span>
+        </div>
+        <div class="mine-branding-sub">应用推广拉新任务平台</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 底部Tab -->
+  <div class="tab-bar">
+    <div class="tab-item active" id="tabBtnHome" onclick="switchTab('home')">
+      <div class="tab-icon">
+        <img id="tabIconHome" src="../assets/images/tab-home.svg" alt="首页">
+      </div>
+      <span class="tab-label">首页</span>
+    </div>
+    <div class="tab-item" id="tabBtnEarnings" onclick="switchTab('earnings')">
+      <div class="tab-icon">
+        <img id="tabIconEarnings" src="../assets/images/tab-earnings.svg" alt="收益">
+      </div>
+      <span class="tab-label">收益</span>
+    </div>
+    <div class="tab-item" id="tabBtnMine" onclick="switchTab('mine')">
+      <div class="tab-icon">
+        <img id="tabIconMine" src="../assets/images/tab-mine.svg" alt="我的">
+      </div>
+      <span class="tab-label">我的</span>
+    </div>
+    <div class="tab-home-indicator"></div>
+  </div>
+
+</div>
+
+<!-- 回到顶部按钮 -->
+<button class="back-to-top" id="backToTop" onclick="scrollToTop()">
+  <span class="arrow-up">&#9650;</span>
+  <span class="top-text">顶部</span>
+</button>
+
+<script>
+  // ===========================
+  // Mock data for earnings list
+  // ===========================
+  var earningsData = [
+    { name: '疯狂取图', tag: '头像', thumb: '../assets/images/thumb1.png', code: 86, downloads: 12453, earnings: 1284.50 },
+    { name: '高清壁纸', tag: '壁纸', thumb: '../assets/images/thumb2.png', code: 52, downloads: 8921, earnings: 963.20 },
+    { name: '美图精选', tag: '素材', thumb: '../assets/images/thumb3.png', code: 73, downloads: 15632, earnings: 2105.80 },
+    { name: '头像制作', tag: '头像', thumb: '../assets/images/thumb4.png', code: 41, downloads: 6738, earnings: 752.30 },
+    { name: '表情包工厂', tag: '表情包', thumb: '../assets/images/thumb5.png', code: 95, downloads: 22341, earnings: 3542.60 },
+    { name: '动态壁纸', tag: '壁纸', thumb: '../assets/images/thumb1.png', code: 67, downloads: 9874, earnings: 1123.40 },
+    { name: '萌宠头像', tag: '头像', thumb: '../assets/images/thumb2.png', code: 38, downloads: 5621, earnings: 489.70 },
+    { name: 'AI绘画', tag: '素材', thumb: '../assets/images/thumb3.png', code: 112, downloads: 31205, earnings: 4231.90 },
+    { name: '复古滤镜', tag: '滤镜', thumb: '../assets/images/thumb4.png', code: 29, downloads: 4523, earnings: 378.60 },
+    { name: '二次元头像', tag: '头像', thumb: '../assets/images/thumb5.png', code: 84, downloads: 18976, earnings: 2687.40 },
+    { name: '文字壁纸', tag: '壁纸', thumb: '../assets/images/thumb1.png', code: 56, downloads: 7432, earnings: 856.10 },
+    { name: '风景大片', tag: '素材', thumb: '../assets/images/thumb2.png', code: 63, downloads: 11283, earnings: 1542.80 },
+    { name: '国风美图', tag: '模板', thumb: '../assets/images/thumb3.png', code: 47, downloads: 8654, earnings: 1021.30 },
+    { name: '漫画头像', tag: '头像', thumb: '../assets/images/thumb4.png', code: 91, downloads: 20145, earnings: 2953.70 },
+    { name: '个性签名', tag: '模板', thumb: '../assets/images/thumb5.png', code: 33, downloads: 3891, earnings: 312.40 },
+    { name: '梦幻壁纸', tag: '壁纸', thumb: '../assets/images/thumb1.png', code: 78, downloads: 14562, earnings: 1876.90 }
+  ];
+
+  // Render earnings list
+  var listHTML = '';
+  for (var i = 0; i < earningsData.length; i++) {
+    var item = earningsData[i];
+    listHTML += '<div class="earnings-item">' +
+      '<div class="earnings-thumb"><img src="' + item.thumb + '" alt="" class="thumb-img"></div>' +
+      '<div class="earnings-item-content">' +
+        '<div class="earnings-item-top">' +
+          '<div class="earnings-avatar"><img src="../assets/images/avatar-default.png" alt=""></div>' +
+          '<span class="earnings-name" data-original="' + item.name + '">' + item.name + '</span>' +
+          '<span class="earnings-tag">' + item.tag + '</span>' +
+          '<span class="earnings-code">口令:' + item.code + '</span>' +
+        '</div>' +
+        '<div class="earnings-item-bottom">' +
+          '<div class="data-group">' +
+            '<svg class="data-icon" viewBox="0 0 12 12" fill="none"><path d="M6 1L2 4.5V11h3V8h2v3h3V4.5L6 1z" fill="#bbb"/></svg>' +
+            '<span>下载次数:</span>' +
+            '<span class="data-value" data-original="' + item.downloads + '">' + item.downloads + '</span>' +
+          '</div>' +
+          '<div class="data-group">' +
+            '<svg class="data-icon" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5" stroke="#bbb" fill="none"/><path d="M4 6h4M6 4v4" stroke="#bbb"/></svg>' +
+            '<span>预估收益:</span>' +
+            '<span class="data-value" data-original="' + item.earnings.toFixed(2) + '">' + item.earnings.toFixed(2) + '</span>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }
+  document.getElementById('earningsList').innerHTML = listHTML;
+
+  // ===========================
+  // Tab switching
+  // ===========================
+  var currentTab = 'home';
+
+  // Nav bar title and background mapping
+  var tabConfig = {
+    home: { title: '首页', navBg: '#fff', statusBg: '#fff' },
+    earnings: { title: '创作者收益', navBg: '#ededed', statusBg: '#ededed' },
+    mine: { title: '我的', navBg: '#fff', statusBg: '#fff' }
+  };
+
+  function switchTab(tab) {
+    if (tab === currentTab) return;
+    currentTab = tab;
+
+    // Update tab content visibility
+    document.getElementById('tabHome').classList.toggle('active', tab === 'home');
+    document.getElementById('tabEarnings').classList.toggle('active', tab === 'earnings');
+    document.getElementById('tabMine').classList.toggle('active', tab === 'mine');
+
+    // Update tab bar active states
+    document.getElementById('tabBtnHome').classList.toggle('active', tab === 'home');
+    document.getElementById('tabBtnEarnings').classList.toggle('active', tab === 'earnings');
+    document.getElementById('tabBtnMine').classList.toggle('active', tab === 'mine');
+
+    // Update tab icons
+    document.getElementById('tabIconHome').src = tab === 'home'
+      ? '../assets/images/tab-home.svg'
+      : '../assets/images/tab-home-inactive.svg';
+    document.getElementById('tabIconEarnings').src = tab === 'earnings'
+      ? '../assets/images/tab-earnings-active.svg'
+      : '../assets/images/tab-earnings.svg';
+    document.getElementById('tabIconMine').src = tab === 'mine'
+      ? '../assets/images/tab-mine-active.svg'
+      : '../assets/images/tab-mine.svg';
+
+    // Update fixed header nav bar title and background
+    var config = tabConfig[tab];
+    document.getElementById('navTitle').textContent = config.title;
+    document.getElementById('navBar').style.background = config.navBg;
+    document.getElementById('statusBar').style.background = config.statusBg;
+
+    // For mine tab, make header background transparent-ish to show gradient
+    if (tab === 'mine') {
+      document.getElementById('statusBar').style.background = 'rgba(255,255,255,0.85)';
+      document.getElementById('navBar').style.background = 'rgba(255,255,255,0.85)';
+    }
+
+    // Scroll to top when switching
+    window.scrollTo(0, 0);
+
+    // Update back-to-top visibility
+    updateBackToTop();
+  }
+
+  // ===========================
+  // 一键打码 (mask toggle)
+  // ===========================
+  var isMasked = false;
+
+  function toggleMask() {
+    isMasked = !isMasked;
+    var btn = document.getElementById('maskBtn');
+    var thumbs = document.querySelectorAll('.thumb-img');
+    var names = document.querySelectorAll('.earnings-name');
+    var values = document.querySelectorAll('.earnings-item-bottom .data-value');
+
+    if (isMasked) {
+      btn.textContent = '关闭打码';
+      btn.classList.add('mask-active');
+
+      // Blur thumbnails
+      for (var i = 0; i < thumbs.length; i++) {
+        thumbs[i].classList.add('blurred');
+      }
+      // Mask names
+      for (var i = 0; i < names.length; i++) {
+        var original = names[i].getAttribute('data-original');
+        names[i].textContent = original.charAt(0) + '***';
+      }
+      // Mask values
+      for (var i = 0; i < values.length; i++) {
+        values[i].textContent = '***';
+      }
+    } else {
+      btn.textContent = '一键打码';
+      btn.classList.remove('mask-active');
+
+      // Remove blur
+      for (var i = 0; i < thumbs.length; i++) {
+        thumbs[i].classList.remove('blurred');
+      }
+      // Restore names
+      for (var i = 0; i < names.length; i++) {
+        names[i].textContent = names[i].getAttribute('data-original');
+      }
+      // Restore values
+      for (var i = 0; i < values.length; i++) {
+        values[i].textContent = values[i].getAttribute('data-original');
+      }
+    }
+  }
+
+  // ===========================
+  // Back to top
+  // ===========================
+  function updateBackToTop() {
+    var btn = document.getElementById('backToTop');
+    if (currentTab !== 'earnings') {
+      btn.classList.remove('visible');
+      return;
+    }
+    if (window.scrollY > 600) {
+      btn.classList.add('visible');
+    } else {
+      btn.classList.remove('visible');
+    }
+  }
+
+  function scrollToTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  window.addEventListener('scroll', updateBackToTop);
+</script>
+
+</body>
+</html>
